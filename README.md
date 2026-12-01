@@ -4,7 +4,6 @@ This public repository contains CI orchestration only. The Android application s
 
 - Private source: https://github.com/zigzag4you/enterprise-workforce-android
 - Product development branch: `ui-shell/production-shell`
-- Current source commit at setup: `a733a1175c497a403a9301a067aa0d2a26b13e11`
 
 ## One-time setup
 
@@ -14,8 +13,12 @@ This public repository contains CI orchestration only. The Android application s
 
 ## Run verification
 
-Open **Actions → Private Android Source Verification → Run workflow** and provide the exact 40-character commit SHA to verify.
+Manual: open **Actions → Private Android Source Verification → Run workflow** and provide the exact 40-character commit SHA from the private source repository.
 
-The workflow checks out that exact commit into a temporary runner workspace, runs unit tests, Android lint, and debug APK assembly, then uploads the APK and reports as workflow artifacts. It does not copy private source into this public repository or publish it as a repository commit.
+Automated, exact-SHA trigger: create or update `.ci-trigger/source-sha` with the full 40-character private source commit SHA on a branch named `ci-trigger/<purpose>`. The workflow runs only when that exact marker file changes on a matching branch. The marker contains only a commit hash—not application source, credentials, or user data. This enables a trusted maintainer to request verification without relying on a stale workflow default.
 
-Runs are manual and SHA-pinned by design. This avoids automatic duplicate CI runs and makes every verification result traceable to one immutable source commit.
+**There is deliberately no default SHA or push-trigger fallback.** Both entry points resolve an explicit SHA and validate its full 40-character format before the private checkout.
+
+The workflow checks out only the supplied immutable commit into a temporary runner workspace, runs unit tests, Android lint, and debug APK assembly, then uploads the APK and reports as workflow artifacts. It does not copy private source into this public repository or publish it as a repository commit.
+
+Always verify the SHA printed in the run log against the intended private source HEAD before treating the result as evidence.

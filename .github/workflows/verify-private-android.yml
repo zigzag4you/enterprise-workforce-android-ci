@@ -7,19 +7,17 @@ on:
         description: "Exact commit SHA from zigzag4you/enterprise-workforce-android"
         required: true
         type: string
-        default: "fa5648e7cffe629825e1c71bd61a3865deacbe7a"
   push:
     branches:
       - "ci-trigger/**"
     paths:
-      - ".ci-trigger/**"
-      - ".github/workflows/verify-private-android.yml"
+      - ".ci-trigger/source-sha"
 
 permissions:
   contents: read
 
 concurrency:
-  group: private-android-verify-${{ inputs.source_sha || 'fa5648e7cffe629825e1c71bd61a3865deacbe7a' }}
+  group: private-android-verify-${{ inputs.source_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -28,21 +26,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Validate source commit input
+      - name: Check out public CI trigger metadata
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve and validate exact source commit
+        id: source
         shell: bash
         env:
-          SOURCE_SHA: ${{ inputs.source_sha || 'fa5648e7cffe629825e1c71bd61a3865deacbe7a' }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            SOURCE_SHA="$INPUT_SOURCE_SHA"
+          else
+            SOURCE_SHA="$(cat .ci-trigger/source-sha)"
+          fi
+
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
-            echo "::error::source_sha must be a full 40-character commit SHA."
+            echo "::error::A full 40-character source SHA is required; no default source is used."
             exit 1
           fi
+
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "Verifying private source commit: $SOURCE_SHA"
 
       - name: Check out private source at the exact commit
         uses: actions/checkout@v4
         with:
           repository: zigzag4you/enterprise-workforce-android
-          ref: ${{ inputs.source_sha || 'fa5648e7cffe629825e1c71bd61a3865deacbe7a' }}
+          ref: ${{ steps.source.outputs.source_sha }}
           token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
           path: source
           persist-credentials: false
@@ -74,7 +88,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: employee-workforce-debug-${{ inputs.source_sha }}
+          name: employee-workforce-debug-${{ steps.source.outputs.source_sha }}
           path: source/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
@@ -83,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: employee-workforce-reports-${{ inputs.source_sha }}
+          name: employee-workforce-reports-${{ steps.source.outputs.source_sha }}
           path: |
             source/app/build/reports/**
             source/app/build/test-results/**
