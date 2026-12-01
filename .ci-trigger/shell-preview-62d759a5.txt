@@ -1,0 +1,2 @@
+Trigger a verification build of the pinned Employee shell preview source.
+Source SHA: 62d759a5fe9ee7f7ba677e244c0f4fe0d23d875f
