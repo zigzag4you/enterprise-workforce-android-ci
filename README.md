@@ -3,8 +3,8 @@
 This public repository contains CI orchestration only. The Android application source remains in the private repository:
 
 - Private source: https://github.com/zigzag4you/enterprise-workforce-android
-- Current review candidate: `work/ui-shell-record-editing-v1`
-- Current shell review candidate SHA: `62d759a5fe9ee7f7ba677e244c0f4fe0d23d875f`
+- Current review candidate: `work/product-lab-build-remediation-v1`
+- Current shell review candidate SHA: `b6d046348a6f13d069811bec1ef3d1b57399cab0`
 
 ## One-time setup
 
@@ -14,7 +14,7 @@ This public repository contains CI orchestration only. The Android application s
 
 ## Run verification
 
-Open **Actions → Private Android Source Verification → Run workflow** and provide `62d759a5fe9ee7f7ba677e244c0f4fe0d23d875f` (or another explicitly approved full 40-character SHA) to verify.
+Open **Actions → Private Android Source Verification → Run workflow** and provide `b6d046348a6f13d069811bec1ef3d1b57399cab0` (or another explicitly approved full 40-character SHA) to verify.
 
 The workflow checks out that exact commit into a temporary runner workspace, runs unit tests, Android lint, and debug APK assembly, then uploads the APK and reports as workflow artifacts. It does not copy private source into this public repository or publish it as a repository commit.
 
