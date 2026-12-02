@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Validate source commit input
+        id: validate
         shell: bash
         env:
           SOURCE_SHA: ${{ inputs.source_sha || 'e9a57443ba1c6ef1714fa6bc70823e65993aeb35' }}
@@ -74,7 +75,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: employee-workforce-debug-${{ inputs.source_sha }}
+          name: employee-workforce-debug-${{ steps.validate.outputs.source_sha }}
           path: source/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
@@ -83,7 +84,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: employee-workforce-reports-${{ inputs.source_sha }}
+          name: employee-workforce-reports-${{ steps.validate.outputs.source_sha }}
           path: |
             source/app/build/reports/**
             source/app/build/test-results/**
