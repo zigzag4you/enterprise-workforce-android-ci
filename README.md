@@ -18,4 +18,4 @@ Open **Actions → Private Android Source Verification → Run workflow** and pr
 
 The workflow checks out that exact commit into a temporary runner workspace, runs unit tests, Android lint, and debug APK assembly, then uploads the APK and reports as workflow artifacts. It does not copy private source into this public repository or publish it as a repository commit.
 
-Runs are manual and SHA-pinned by design. This avoids automatic duplicate CI runs and makes every verification result traceable to one immutable source commit.
+Runs are SHA-pinned by design. They can be started manually with an explicit `source_sha`, or by the restricted `ci-trigger/**` push mechanism used by the project workflow. Artifact names include the resolved 40-character source SHA, including push-triggered runs, so the APK and reports remain traceable to the exact immutable source commit.
