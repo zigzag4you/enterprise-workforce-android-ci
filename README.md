@@ -4,7 +4,7 @@ This public repository contains CI orchestration only. The Android application s
 
 - Private source: https://github.com/zigzag4you/enterprise-workforce-android
 - Current review candidate: `work/product-lab-build-remediation-v1`
-- Current shell review candidate SHA: `69b43f2a0ef6e5085146e42c2a1d1fb01a131175`
+- Current shell review candidate SHA: `5aacea91257f795af18df08d47577f162c3aea05`
 
 ## One-time setup
 
