@@ -38,6 +38,7 @@ jobs:
             echo "::error::source_sha must be a full 40-character commit SHA."
             exit 1
           fi
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Check out private source at the exact commit
         uses: actions/checkout@v4
