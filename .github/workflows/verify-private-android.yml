@@ -7,7 +7,6 @@ on:
         description: "Exact commit SHA from zigzag4you/enterprise-workforce-android"
         required: true
         type: string
-        default: "5aacea91257f795af18df08d47577f162c3aea05"
   push:
     branches:
       - "ci-trigger/**"
@@ -18,8 +17,10 @@ on:
 permissions:
   contents: read
 
+# Isolate each trigger branch; never let a newer pending run silently replace
+# a different source revision's verification.
 concurrency:
-  group: private-android-verify-${{ inputs.source_sha || '5aacea91257f795af18df08d47577f162c3aea05' }}
+  group: private-android-verify-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,23 +29,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Validate source commit input
+      - name: Check out CI trigger metadata
+        uses: actions/checkout@v4
+        with:
+          path: ci
+
+      - name: Validate exact source commit input
         id: validate
         shell: bash
         env:
-          SOURCE_SHA: ${{ inputs.source_sha || '5aacea91257f795af18df08d47577f162c3aea05' }}
+          DISPATCH_SHA: ${{ inputs.source_sha }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            SOURCE_SHA="$DISPATCH_SHA"
+          else
+            SOURCE_SHA="$(tr -d '[:space:]' < ci/.ci-trigger/source-sha)"
+          fi
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "::error::source_sha must be a full 40-character commit SHA."
             exit 1
           fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "Verifying private source commit: $SOURCE_SHA"
 
       - name: Check out private source at the exact commit
         uses: actions/checkout@v4
         with:
           repository: zigzag4you/enterprise-workforce-android
-          ref: ${{ inputs.source_sha || '5aacea91257f795af18df08d47577f162c3aea05' }}
+          ref: ${{ steps.validate.outputs.source_sha }}
           token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
           path: source
           persist-credentials: false
