@@ -1,0 +1,4 @@
+Source repository: zigzag4you/enterprise-workforce-android
+Source branch: work/pro-professional-inputs-v1
+Exact source SHA: 2cb241396286c8ddc35bf40133d83d442f44ed25
+Purpose: Verify professional full-screen record editor UI change (unit tests, lint, assembleDebug).
