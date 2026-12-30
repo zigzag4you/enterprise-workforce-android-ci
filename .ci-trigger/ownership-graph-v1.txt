@@ -1,2 +1,2 @@
-Private Android source SHA: 35a59285ecbd73597b9c5290e09bf41bc8909969
-Purpose: verify PRO Knowledge & Compliance Centre plus source-backed reference data: 249 ISO 3166-1 country/territory choices, bilingual nationality/passport/jurisdiction picker, ISO 3166-2 seven-emirate stable codes in company/branch forms, legacy-value normalization/preservation, reference tests, Room migration 11→12, full unit tests, lint, Room schema and debug APK.
+Private Android source SHA: b3370255937e72df5db7252ac4b582c7e716cae4
+Purpose: verify country/emirate and MOHRE reference-data branch. Verify 19 bilingual UAE knowledge references, Room v11→v12 migration, source-linked searchable UI, ISO country and emirate reference catalogues, localized person/company/branch/legal-entity forms, migration/catalogue/repository/country/emirate tests, lint, Room schema and debug APK.
