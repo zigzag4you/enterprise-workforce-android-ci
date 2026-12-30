@@ -1,2 +1,2 @@
-Private Android source SHA: a05d67e356977ae189005a9b0889f1bfc3aea435
-Purpose: verify Knowledge Centre after isolating SQLCipher app startup in Robolectric. Verify Room migration 11→12, 19 bilingual knowledge records, local searchable UI, ISO country/emirate catalogues, native person/company/branch/legal-entity forms, legacy normalization, Robolectric tests using plain Application and SDK 35, all unit tests, lint, Room schema and debug APK.
+Private Android source SHA: 465852edf50661b65682bc520b4c756594e71082
+Purpose: rerun Knowledge Centre after importing Application in migration test. Verify Room migration 11→12 and 19 source-indexed knowledge entries, country/emirate reference catalogues, localized forms, Robolectric SDK 35 tests with plain Application, all unit tests, lint, Room schema and debug APK.
