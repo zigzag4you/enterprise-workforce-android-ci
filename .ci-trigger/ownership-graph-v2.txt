@@ -1,2 +1,2 @@
-Private Android source SHA: 026adb0d6fb6bc34845da7e6eab05f8f20e6e807
-Purpose: verify temporal ownership validation, cross-module operational blockers for licences/employee documents/insurance, Arabic-English dependency presentation, unit tests, lint, debug APK, and exported Room schema evidence.
+Private Android source SHA: 5b0f61c269423b39abce0455179326444008dd62
+Purpose: verify temporal ownership and multi-party documents, expanded operational dependency checks for employee identity-document expiry gaps, bilingual risk presentation, unit tests, lint, debug APK assembly, and Room schema evidence.
