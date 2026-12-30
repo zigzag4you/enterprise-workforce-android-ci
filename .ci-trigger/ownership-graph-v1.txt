@@ -1,2 +1,2 @@
-Private Android source SHA: db3b9869b3ab80a26c1b571347fb5f18590d4913
-Purpose: verify the first native PRO Knowledge & Compliance Centre slice: Room v11→v12 migration, eight source-indexed UAE official references, future-vs-guidance-vs-review status separation, bilingual searchable UI, and catalogue/migration regression tests. Include generated Room schema evidence, unit tests, lint and debug APK.
+Private Android source SHA: f123a4b79e5e026da3c664d4cc81043140b44082
+Purpose: verify native PRO Knowledge & Compliance Centre, Room v11→v12 migration, eight source-indexed UAE official references, bilingual searchable UI, future/guidance/legal-review status distinctions, idempotent local catalogue refresh, and regression tests. Upload test/lint reports, generated Room schemas and debug APK.
