@@ -1,2 +1,2 @@
-Private Android source SHA: f89c51a53493e8143afe9aea3ddf56953c58ae48
-Purpose: verify final PR 11 source-backed reference data: 19 bilingual UAE/MOHRE knowledge references, 249 ISO country/territory entries, verified FCSC aliases (784/901784, 02, 896, 898) with distinct special values, seven ISO 3166-2 emirate codes, nationality/passport/jurisdiction pickers, company/branch localization, Room migration 11→12, Robolectric tests isolated from SQLCipher app startup, all unit tests, lint, Room schema and debug APK.
+Private Android source SHA: 9b2ed2fe89da42692994d95e20702e64da9c1da2
+Purpose: rerun reference data after importing Application in migration test. Verify Room migration 11→12 and 19 source-indexed knowledge entries, country/emirate reference catalogues, localized forms, Robolectric SDK 35 tests with plain Application, all unit tests, lint, Room schema and debug APK.
