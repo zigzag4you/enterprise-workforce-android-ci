@@ -7,7 +7,7 @@ on:
         description: "Exact commit SHA from zigzag4you/enterprise-workforce-android"
         required: true
         type: string
-        default: "95ba994355209abd35747e27f94c2423f57ac6d3"
+        default: "76129e2f41fa603d00d42e405b124e23a67296e0"
   push:
     branches:
       - "ci-trigger/**"
