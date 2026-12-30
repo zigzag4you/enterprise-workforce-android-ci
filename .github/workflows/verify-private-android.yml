@@ -7,13 +7,11 @@ on:
         description: "Exact commit SHA from zigzag4you/enterprise-workforce-android"
         required: true
         type: string
-        default: "a3758a4a7688b9dbb8b30cc8923e365e18c46507"
   push:
     branches:
       - "ci-trigger/**"
     paths:
-      - ".ci-trigger/**"
-      - ".github/workflows/verify-private-android.yml"
+      - ".ci-trigger/ownership-graph-v1.txt"
 
 permissions:
   contents: read
@@ -106,5 +104,6 @@ jobs:
           path: |
             source/app/build/reports/**
             source/app/build/test-results/**
+            source/app/schemas/**
           if-no-files-found: ignore
           retention-days: 14
