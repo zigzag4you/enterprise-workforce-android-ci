@@ -7,7 +7,7 @@ on:
         description: "Exact commit SHA from zigzag4you/enterprise-workforce-android"
         required: true
         type: string
-        default: "c69955a6b5f1d6e0ad29677742a8607791f6a1e8"
+        default: "583a976ff787af179222f8cbf07406cf0cd44d7e"
   push:
     branches:
       - "ci-trigger/**"
@@ -32,7 +32,7 @@ jobs:
         id: validate
         shell: bash
         env:
-          SOURCE_SHA: ${{ inputs.source_sha || 'c69955a6b5f1d6e0ad29677742a8607791f6a1e8' }}
+          SOURCE_SHA: ${{ inputs.source_sha || '583a976ff787af179222f8cbf07406cf0cd44d7e' }}
         run: |
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "::error::source_sha must be a full 40-character commit SHA."
@@ -44,7 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zigzag4you/enterprise-workforce-android
-          ref: ${{ inputs.source_sha || 'c69955a6b5f1d6e0ad29677742a8607791f6a1e8' }}
+          ref: ${{ inputs.source_sha || '583a976ff787af179222f8cbf07406cf0cd44d7e' }}
           token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
           path: source
           persist-credentials: false
