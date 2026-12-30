@@ -89,5 +89,6 @@ jobs:
           path: |
             source/app/build/reports/**
             source/app/build/test-results/**
+            source/app/schemas/**
           if-no-files-found: ignore
           retention-days: 14
