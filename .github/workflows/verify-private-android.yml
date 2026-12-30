@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: private-android-verify-${{ inputs.source_sha || 'a3758a4a7688b9dbb8b30cc8923e365e18c46507' }}
+  group: private-android-verify-${{ inputs.source_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -28,23 +28,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Validate source commit input
+      - name: Resolve and validate exact source commit
         id: validate
         shell: bash
         env:
-          SOURCE_SHA: ${{ inputs.source_sha || 'a3758a4a7688b9dbb8b30cc8923e365e18c46507' }}
+          INPUT_SOURCE_SHA: ${{ inputs.source_sha }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          SOURCE_SHA="$INPUT_SOURCE_SHA"
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            mapfile -t MARKERS < <(find .ci-trigger -maxdepth 1 -type f -name '*.txt' -print | sort)
+            if [[ "${#MARKERS[@]}" -ne 1 ]]; then
+              echo "::error::A push trigger must contain exactly one .ci-trigger/*.txt marker."
+              exit 1
+            fi
+            SOURCE_SHA="$(grep -Eo '[0-9a-fA-F]{40}' "${MARKERS[0]}" | head -n 1 || true)"
+          fi
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
-            echo "::error::source_sha must be a full 40-character commit SHA."
+            echo "::error::A full 40-character private source SHA is required."
             exit 1
           fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "Verifying private source SHA: $SOURCE_SHA"
 
       - name: Check out private source at the exact commit
         uses: actions/checkout@v4
         with:
           repository: zigzag4you/enterprise-workforce-android
-          ref: ${{ inputs.source_sha || 'a3758a4a7688b9dbb8b30cc8923e365e18c46507' }}
+          ref: ${{ steps.validate.outputs.source_sha }}
           token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
           path: source
           persist-credentials: false
