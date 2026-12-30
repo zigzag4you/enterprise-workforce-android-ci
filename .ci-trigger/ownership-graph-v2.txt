@@ -1,2 +1,3 @@
 Private Android source SHA: 24b5e7ac0dbb51fce8b4ea5828215641025f4cd6
 Purpose: verify exact ownership and multi-subject document implementation, migrations 13 to 15, unit tests, lint, and debug APK.
+CI evidence bundle: include generated Room schema exports with verification reports.
