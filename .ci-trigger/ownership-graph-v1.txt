@@ -1,2 +1,2 @@
-Private Android source SHA: f7b7dd1998fae9ff07d7eb8c6b4813d9316cb917
-Purpose: verify jurisdiction-aware legal-form pickers (five amended federal forms plus explicitly scoped Dubai/local and free-zone forms), preservation of exact authority-specific legacy values, the country-catalogue M49 label fix, Arabic/English form UI, all unit tests, lint, Room schema export and debug APK.
+Private Android source SHA: e2c9e20c8f73cdd5f3fa9da0b2db8e96478b8b98
+Purpose: verify 22 bilingual official Knowledge & Compliance Centre references including Federal Decree-Law 20/2025 Article 9 and Dubai Government legal-form guidance; jurisdiction-aware federal/local/free-zone legal-form pickers with exact custom-value preservation; UN M49/ISO country catalogue and M49 picker fix; Arabic/English forms; Room 11→12 migration; Robolectric SDK35 tests; all unit tests, lint, Room schema export and debug APK.
