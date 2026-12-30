@@ -1,2 +1,2 @@
-Private Android source SHA: e34c8c0acff5379dbe44616da708d4e4100e74d8
-Purpose: verify clean PRO reference-data branch on top of latest Knowledge Centre: 19 official bilingual UAE/MOHRE references, 249 ISO 3166-1 country choices, seven ISO 3166-2 emirate codes, nationality/passport/legal-jurisdiction pickers, stable localized company/branch values, legacy-value preservation, Room v11→v12 migration, catalogue and Robolectric SDK 35 tests, lint, Room schema and debug APK.
+Private Android source SHA: 3175b3b9af721f5528bbd23fb18ce07195b3ad9e
+Purpose: verify country/emirate and MOHRE reference-data branch after test isolation. Verify Room migration 11→12, 19 bilingual knowledge records, local searchable UI, ISO country/emirate catalogues, native person/company/branch/legal-entity forms, legacy normalization, Robolectric tests using plain Application and SDK 35, all unit tests, lint, Room schema and debug APK.
