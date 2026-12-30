@@ -28,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Check out CI trigger metadata
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          path: ci-control
+
       - name: Resolve and validate exact source commit
         id: validate
         shell: bash
@@ -37,7 +43,7 @@ jobs:
         run: |
           SOURCE_SHA="$INPUT_SOURCE_SHA"
           if [[ "$EVENT_NAME" == "push" ]]; then
-            mapfile -t MARKERS < <(find .ci-trigger -maxdepth 1 -type f -name '*.txt' -print | sort)
+            mapfile -t MARKERS < <(find ci-control/.ci-trigger -maxdepth 1 -type f -name '*.txt' -print | sort)
             if [[ "${#MARKERS[@]}" -ne 1 ]]; then
               echo "::error::A push trigger must contain exactly one .ci-trigger/*.txt marker."
               exit 1
