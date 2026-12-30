@@ -1,2 +1,2 @@
-Private Android source SHA: 24b5e7ac0dbb51fce8b4ea5828215641025f4cd6
-Purpose: verify Room schema v15, canonical ownership graph and indirect-share analyzer, multi-subject document links, and explicit SQL migration tests from schema 13 through 15.
+Private Android source SHA: db3b9869b3ab80a26c1b571347fb5f18590d4913
+Purpose: verify the first native PRO Knowledge & Compliance Centre slice: Room v11→v12 migration, eight source-indexed UAE official references, future-vs-guidance-vs-review status separation, bilingual searchable UI, and catalogue/migration regression tests. Include generated Room schema evidence, unit tests, lint and debug APK.
