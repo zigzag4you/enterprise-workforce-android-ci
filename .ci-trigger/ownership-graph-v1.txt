@@ -1,2 +1,2 @@
-Private Android source SHA: 4ad6684cd8abf19d710f220565a2c249f4c47894
-Purpose: verify Room schema v13, company-to-legal-entity mapping, and recursive ownership cycle detection with Room tests.
+Private Android source SHA: d4e6f6aae360d6e9cf58188d3255db4b2b59b7d9
+Purpose: verify Room schema v13, company-to-legal-entity mapping, recursive ownership cycle detection, and Room DAO tests.
