@@ -1,2 +1,2 @@
-Private Android source SHA: 9b2ed2fe89da42692994d95e20702e64da9c1da2
-Purpose: rerun reference data after importing Application in migration test. Verify Room migration 11→12 and 19 source-indexed knowledge entries, country/emirate reference catalogues, localized forms, Robolectric SDK 35 tests with plain Application, all unit tests, lint, Room schema and debug APK.
+Private Android source SHA: 5ddc204194324b639cd315b3823f4a19054b2a00
+Purpose: verify 20 bilingual official knowledge references including FCSC nationality classification, 249 ISO country/territory entries with evidenced FCSC aliases, seven ISO 3166-2 emirate codes, country/emirate pickers in native forms, legacy normalization/preservation, Room 11→12 migration, Robolectric tests isolated from SQLCipher app startup, full unit tests, lint, Room schema and debug APK.
