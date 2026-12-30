@@ -1,2 +1,2 @@
-Private Android source SHA: 1954c7f3c71183e25f139f6a8606ee8e27238c8e
-Purpose: verify PRO Knowledge & Compliance Centre: 15 bilingual UAE official references, Room v11→v12 migration, refreshable local catalogue, searchable UI, migration/catalogue/repository tests, Compose heightIn correction and Android resource apostrophe parsing correction; run tests, lint, Room schema and debug APK assembly.
+Private Android source SHA: 1f2f321533ca6e7138f97126f926e9578b6788a3
+Purpose: verify Knowledge Centre after Robolectric SDK pin. Verify 19 bilingual UAE knowledge references, Room v11→v12 migration, source-linked searchable UI, ISO country and emirate reference catalogues, localized person/company/branch/legal-entity forms, migration/catalogue/repository/country/emirate tests, lint, Room schema and debug APK.
