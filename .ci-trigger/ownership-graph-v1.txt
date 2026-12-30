@@ -1,2 +1,2 @@
-Private Android source SHA: 5ddc204194324b639cd315b3823f4a19054b2a00
-Purpose: verify 20 bilingual official knowledge references including FCSC nationality classification, 249 ISO country/territory entries with evidenced FCSC aliases, seven ISO 3166-2 emirate codes, country/emirate pickers in native forms, legacy normalization/preservation, Room 11→12 migration, Robolectric tests isolated from SQLCipher app startup, full unit tests, lint, Room schema and debug APK.
+Private Android source SHA: 5345b2854f7c9aa499e48125f9a7bbe9f293ab85
+Purpose: verify 20 bilingual official knowledge references including FCSC nationality classification, 249 ISO 3166-1 country/territory entries with evidenced FCSC aliases, seven ISO 3166-2 emirate codes, nationality/passport/legal-jurisdiction pickers, company/branch localization, catalogue verification dates, Room 11→12 migration, Robolectric SDK35 tests using plain Application, all unit tests, lint, Room schema and debug APK.
