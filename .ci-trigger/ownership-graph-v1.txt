@@ -1,2 +1,2 @@
-Private Android source SHA: ab2d87aa45e3a679cf8565731adde905c1ebd1af
-Purpose: verify native PRO Knowledge & Compliance Centre: 15 bilingual UAE official references, jurisdiction/effective-date/review status separation, Room v11→v12 migration, refreshable local catalogue, searchable UI, migration/catalogue/repository tests, escaped resource XML, lint, generated Room schema and debug APK.
+Private Android source SHA: cad1a9dc540596ac6c7a521e6b579d53b15e6dfa
+Purpose: verify native PRO Knowledge & Compliance Centre: 15 bilingual UAE official references, Room v11→v12 migration, local catalogue refresh, searchable UI, migration/catalogue/repository tests, Compose dialog height constraint fix, lint, Room schema and debug APK.
