@@ -1,2 +1,2 @@
-Private Android source SHA: 4adfb8411af6e5e07d7515a1cacf5b138b56b864
-Purpose: verify 22 bilingual official UAE/MOHRE/FCSC knowledge references; 249-entry UN M49↔ISO crosswalk with 248 selectable geography options; FCSC special aliases; seven ISO 3166-2 emirate codes; 14 authority-scoped UAE legal-form choices; localized company/person/branch/legal-entity forms and search; Room 11→12 migration; Robolectric SDK35 plain-Application tests; all unit tests, lint, Room schema and debug APK.
+Private Android source SHA: cdc1a62d489b4ebd36d3fa6489170f1998a7fe03
+Purpose: verify 24 bilingual official Knowledge & Compliance Centre references; jurisdiction-aware legal forms; seven-emirate mainland licensing-authority picker with distinct ADDED/ADRA and exact custom free-zone authority values; ISO/M49 country and emirate pickers; localized company details; Arabic/English strings; all unit tests, lint, Room schema export and debug APK.
