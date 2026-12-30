@@ -1,2 +1,2 @@
-Private Android source SHA: cdc1a62d489b4ebd36d3fa6489170f1998a7fe03
-Purpose: verify 24 bilingual official Knowledge & Compliance Centre references; jurisdiction-aware legal forms; seven-emirate mainland licensing-authority picker with distinct ADDED/ADRA and exact custom free-zone authority values; ISO/M49 country and emirate pickers; localized company details; Arabic/English strings; all unit tests, lint, Room schema export and debug APK.
+Private Android source SHA: 3b23efc65920a6d90c65bafadde651247882009e
+Purpose: verify 24 bilingual official Knowledge & Compliance Centre references; jurisdiction-aware legal forms using amended 2025 company law and Ministry of Economy free-zone forms; eight mainland authority choices with distinct ADDED/ADRA; exact custom free-zone authority preservation; ISO/M49 country and emirate pickers; localized company details; Arabic/English strings; all unit tests, lint, Room schema export and debug APK.
