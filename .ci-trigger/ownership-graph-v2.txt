@@ -1,3 +1,2 @@
-Private Android source SHA: 24b5e7ac0dbb51fce8b4ea5828215641025f4cd6
-Purpose: verify exact ownership and multi-subject document implementation, migrations 13 to 15, unit tests, lint, and debug APK.
-CI evidence bundle: include generated Room schema exports with verification reports.
+Private Android source SHA: 669ca08008ec8dabaca6f7de1bd570885123f455
+Purpose: verify Room migrations, ownership graph and document subject links, full-range ownership percentage validation, temporal cycle checks, unit tests, lint, debug APK, and exported Room schema evidence.
