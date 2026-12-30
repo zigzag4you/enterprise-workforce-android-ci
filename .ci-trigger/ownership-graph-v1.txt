@@ -1,2 +1,2 @@
-Private Android source SHA: 7fb914a2c468fa8c97a61b7f62cd3b84f7c1d182
-Purpose: verify 20 bilingual official knowledge references including FCSC nationality classification and MOHRE work/permit/occupation rules; complete 249-entry UN M49↔ISO alpha2/alpha3 crosswalk, 248 selectable geographic options excluding Antarctica, four special nationality values and evidenced FCSC aliases; seven ISO 3166-2 emirate codes; searchable localized native forms; Room 11→12 migration; Robolectric SDK35 plain-Application tests; all unit tests, lint, Room schema and debug APK.
+Private Android source SHA: f7b7dd1998fae9ff07d7eb8c6b4813d9316cb917
+Purpose: verify jurisdiction-aware legal-form pickers (five amended federal forms plus explicitly scoped Dubai/local and free-zone forms), preservation of exact authority-specific legacy values, the country-catalogue M49 label fix, Arabic/English form UI, all unit tests, lint, Room schema export and debug APK.
