@@ -1,2 +1,3 @@
 Private Android source SHA: adc18bcacf21c41b05e280cd2ef842b9897f915d
 Purpose: verify Room schema v13 and company-to-legal-entity mapping foundation.
+Trigger revision: marker resolver workflow.
