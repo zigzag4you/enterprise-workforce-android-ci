@@ -1,2 +1,2 @@
-Private Android source SHA: 3f95345828a0f8691024c658ea2a84423237f98c
-Purpose: verify Room schema v14, canonical multi-level ownership for managed and external legal entities, indirect cycle detection, and traced natural-person ownership analysis.
+Private Android source SHA: 1fce758514eaead0c0f8c08b5d016960a71eac2f
+Purpose: verify Room schema v15, canonical multi-level ownership graph, indirect person-share analysis, and multi-subject document evidence links with migrations 13 to 15.
