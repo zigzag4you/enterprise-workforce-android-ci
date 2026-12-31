@@ -32,17 +32,20 @@ jobs:
           path: ci-control
           persist-credentials: false
 
-      - name: Fail closed if public artifact upload is configured
+      - name: Fail closed on public artifacts and broad Gradle caches
         shell: bash
         run: |
           WORKFLOW="ci-control/.github/workflows/verify-private-android.yml"
           ACTION_PREFIX="actions/"
-          ACTION_NAME="upload-artifact@"
-          if grep -Eq "uses:[[:space:]]*${ACTION_PREFIX}${ACTION_NAME}" "$WORKFLOW"; then
-            echo "::error::Public CI must not upload APKs, reports, source or Room schemas."
+          UPLOAD_ACTION="upload-artifact@"
+          GRADLE_ACTION_PREFIX="gradle/actions/"
+          GRADLE_ACTION="setup-gradle@"
+          GRADLE_HOME_PATH="~/.gradle"
+          if grep -Eq "uses:[[:space:]]*${ACTION_PREFIX}${UPLOAD_ACTION}|uses:[[:space:]]*${GRADLE_ACTION_PREFIX}${GRADLE_ACTION}|path:[[:space:]]*${GRADLE_HOME_PATH}" "$WORKFLOW"; then
+            echo "::error::Public CI must not upload artifacts or cache the Gradle User Home."
             exit 1
           fi
-          echo "Artifact policy guard passed: no public artifact-upload action."
+          echo "Public CI guard passed: no artifact uploads or broad Gradle cache."
 
       - name: Resolve and validate exact source commit
         id: validate
