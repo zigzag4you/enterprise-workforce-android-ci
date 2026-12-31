@@ -1,2 +1,2 @@
-Private Android source SHA: 492994f5dbd9fa0ed063964faf1695f72bc3f857
-Purpose: exact-head artifact-free verification after adding bounded HTTP 429 retry/backoff and updating EMP-Q-0008. Workflow is guarded against public artifact uploads; same-branch runs supersede older runs; only a sanitized step summary is emitted.
+Private Android source SHA: 224add2a247cbf624ae6ca40a482636a15a878de
+Purpose: exact-head artifact-free verification using current Node24 GitHub Actions (checkout v7, setup-java v6, setup-gradle v6) with open-source basic Gradle cache, dependency graph/build-scan publishing disabled, private checkout credentials not persisted, fail-closed upload guard, and bounded HTTP 429 retry.
