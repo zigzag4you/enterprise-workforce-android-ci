@@ -1,2 +1,2 @@
-Private Android source SHA: d51868c45e18a6a46158aa70db5fb2c98475ddb3
-Purpose: artifact-safe exact-head verification of Employee Workforce PR #11. The workflow now builds/tests/lints on the runner and writes a sanitized step summary only; it does not upload APKs, reports, source, Room schemas or other artifacts to the public CI repository.
+Private Android source SHA: 435ef74692b63f5cc2e85390efe9252e32f88113
+Purpose: verify 35 bilingual Knowledge & Compliance Centre entries, official MOHRE/ICP/GDRFA establishment services and cross-authority dependencies; 44 free zones/20 registrar groups with searchable aliases and emirate derivation; company/person forms, encrypted profile photos and document shortcuts; single Room migration 12→13; Robolectric SDK 35; six machine-readable quality incidents plus Markdown mirror and local JSON Schemas; all unit tests, lint, Room schema export and debug APK.
