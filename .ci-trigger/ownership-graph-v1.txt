@@ -1,2 +1,2 @@
 Private Android source SHA: d51868c45e18a6a46158aa70db5fb2c98475ddb3
-Purpose: exact-head verification after preserving the existing Employee Workforce EMP-Q-0001 incident, adding EMP-Q-0002..0006 with CI root causes, and extending the existing project quality profile. Code scope is unchanged from the corrected company-jurisdiction source; run all unit tests, lint, Room schema export and debug APK against this exact SHA.
+Purpose: artifact-safe exact-head verification of Employee Workforce PR #11. The workflow now builds/tests/lints on the runner and writes a sanitized step summary only; it does not upload APKs, reports, source, Room schemas or other artifacts to the public CI repository.
