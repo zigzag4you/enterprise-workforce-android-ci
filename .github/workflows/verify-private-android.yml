@@ -96,7 +96,28 @@ jobs:
 
       - name: Run unit tests, lint, and assemble debug APK
         working-directory: source
-        run: ./gradlew --console=plain --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            echo "::group::Gradle verification attempt ${attempt}/3"
+            ./gradlew --console=plain --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
+            status=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            if [ "$status" -eq 0 ]; then
+              echo "GRADLE_RETRY_COUNT=$((attempt - 1))" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            if grep -Eqi 'status code 429|Too Many Requests' "/tmp/pro-gradle-attempt-${attempt}.log" && [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 45))
+              echo "::warning::Maven Central returned HTTP 429; waiting ${delay}s before retry ${attempt}/3."
+              sleep "$delay"
+              continue
+            fi
+            echo "GRADLE_RETRY_COUNT=$((attempt - 1))" >> "$GITHUB_ENV"
+            exit "$status"
+          done
+          exit 1
 
       - name: Summarize verification outputs without publishing artifacts
         if: always()
@@ -111,6 +132,7 @@ jobs:
           import xml.etree.ElementTree as ET
 
           lines = ["## Private-source verification summary", ""]
+          lines.append(f"- Gradle retries after transient HTTP 429: {os.environ.get('GRADLE_RETRY_COUNT', '0')}.")
           test_files = list(Path("app/build/test-results/testDebugUnitTest").rglob("TEST-*.xml"))
           totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
           for report in test_files:
