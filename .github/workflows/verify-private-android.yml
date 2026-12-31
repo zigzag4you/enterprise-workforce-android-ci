@@ -26,7 +26,7 @@ jobs:
   verify:
     name: Verify pinned private source
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - name: Check out CI workflow source
         uses: actions/checkout@v7
@@ -76,6 +76,16 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
           path: source
           persist-credentials: false
+
+      - name: Configure bounded Gradle heap for hosted runner
+        working-directory: source
+        shell: bash
+        run: |
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8/' gradle.properties
+          echo "=== Effective Gradle memory settings ==="
+          grep -E '^(org.gradle.jvmargs|org.gradle.workers.max|kotlin.compiler.execution.strategy)=' gradle.properties
+          echo "Runner memory:"
+          free -h
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
