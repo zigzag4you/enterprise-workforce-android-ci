@@ -99,6 +99,19 @@ jobs:
           add-job-summary: never
           build-scan-publish: false
 
+      - name: Cache Robolectric runtime artifacts
+        id: robolectric-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('source/**/build.gradle*', 'source/**/settings.gradle*', 'source/gradle/libs.versions.toml', 'source/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            robolectric-${{ runner.os }}-
+
+      - name: Record Robolectric cache status
+        shell: bash
+        run: echo "ROBOLECTRIC_CACHE_HIT=${{ steps.robolectric-cache.outputs.cache-hit }}" >> "$GITHUB_ENV"
+
       - name: Run unit tests, lint, and assemble debug APK
         working-directory: source
         shell: bash
@@ -106,14 +119,14 @@ jobs:
           set +e
           for attempt in 1 2 3; do
             echo "::group::Gradle verification attempt ${attempt}/3"
-            ./gradlew --console=plain --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
+            ./gradlew --console=plain --stacktrace --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
             status=${PIPESTATUS[0]}
             echo "::endgroup::"
             if [ "$status" -eq 0 ]; then
               echo "GRADLE_RETRY_COUNT=$((attempt - 1))" >> "$GITHUB_ENV"
               exit 0
             fi
-            if grep -Eqi 'status code 429|Too Many Requests' "/tmp/pro-gradle-attempt-${attempt}.log" && [ "$attempt" -lt 3 ]; then
+            if (grep -Eqi 'status code 429|Too Many Requests' "/tmp/pro-gradle-attempt-${attempt}.log" || (grep -Eqi 'MavenArtifactFetcher.java:129|HttpURLConnection.java:2059' "/tmp/pro-gradle-attempt-${attempt}.log" && grep -Eqi 'IOException|ExecutionException' "/tmp/pro-gradle-attempt-${attempt}.log")) && [ "$attempt" -lt 3 ]; then
               delay=$((attempt * 45))
               echo "::warning::Maven Central returned HTTP 429; waiting ${delay}s before retry ${attempt}/3."
               sleep "$delay"
@@ -123,6 +136,14 @@ jobs:
             exit "$status"
           done
           exit 1
+
+      - name: Remove incomplete Robolectric downloads
+        if: always()
+        shell: bash
+        run: |
+          if [ -d "$HOME/.m2/repository/org/robolectric" ]; then
+            find "$HOME/.m2/repository/org/robolectric" -type f \\( -name '*.part' -o -name '*.tmp' \\) -delete
+          fi
 
       - name: Summarize verification outputs without publishing artifacts
         if: always()
@@ -137,7 +158,8 @@ jobs:
           import xml.etree.ElementTree as ET
 
           lines = ["## Private-source verification summary", ""]
-          lines.append(f"- Gradle retries after transient HTTP 429: {os.environ.get('GRADLE_RETRY_COUNT', '0')}.")
+          lines.append(f"- Gradle retries after transient repository/network failures: {os.environ.get('GRADLE_RETRY_COUNT', '0')}.")
+          lines.append(f"- Robolectric runtime cache hit: {os.environ.get('ROBOLECTRIC_CACHE_HIT', 'unknown')}.")
           test_files = list(Path("app/build/test-results/testDebugUnitTest").rglob("TEST-*.xml"))
           totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
           for report in test_files:
