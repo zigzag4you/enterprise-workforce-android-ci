@@ -91,6 +91,20 @@ jobs:
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Record runner memory and Gradle configuration
+        shell: bash
+        run: |
+          echo "=== CPU ==="
+          nproc
+          echo "=== Memory ==="
+          free -h
+          grep -E 'MemTotal|MemAvailable' /proc/meminfo || true
+          if [ -r /sys/fs/cgroup/memory.max ]; then
+            echo "cgroup memory.max=$(cat /sys/fs/cgroup/memory.max)"
+          fi
+          echo "=== Gradle/Kotlin memory configuration ==="
+          grep -E '^(org.gradle.jvmargs|org.gradle.workers.max|kotlin.compiler.execution.strategy|kotlin.daemon.jvmargs)=' source/gradle.properties || true
+
       - name: Cache Robolectric runtime artifacts
         id: robolectric-cache
         uses: actions/cache@v5
