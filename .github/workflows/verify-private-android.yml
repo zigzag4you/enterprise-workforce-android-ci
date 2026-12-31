@@ -98,8 +98,6 @@ jobs:
           dependency-graph: disabled
           add-job-summary: never
           build-scan-publish: false
-        with:
-          cache-read-only: true
 
       - name: Run unit tests, lint, and assemble debug APK
         working-directory: source
