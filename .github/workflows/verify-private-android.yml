@@ -29,9 +29,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out CI workflow source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ci-control
+          persist-credentials: false
 
       - name: Fail closed if public artifact upload is configured
         shell: bash
@@ -58,7 +59,7 @@ jobs:
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Check out private source at the exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zigzag4you/enterprise-workforce-android
           ref: ${{ inputs.source_sha || 'a3758a4a7688b9dbb8b30cc8923e365e18c46507' }}
@@ -67,7 +68,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -81,7 +82,13 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: false
+          dependency-graph: disabled
+          add-job-summary: never
+          build-scan-publish: false
         with:
           cache-read-only: true
 
