@@ -90,15 +90,6 @@ jobs:
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-provider: basic
-          cache-read-only: false
-          dependency-graph: disabled
-          add-job-summary: never
-          build-scan-publish: false
-
       - name: Cache Robolectric runtime artifacts
         id: robolectric-cache
         uses: actions/cache@v5
