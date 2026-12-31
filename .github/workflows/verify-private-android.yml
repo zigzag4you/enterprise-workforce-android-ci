@@ -142,7 +142,8 @@ jobs:
         shell: bash
         run: |
           if [ -d "$HOME/.m2/repository/org/robolectric" ]; then
-            find "$HOME/.m2/repository/org/robolectric" -type f \\( -name '*.part' -o -name '*.tmp' \\) -delete
+            find "$HOME/.m2/repository/org/robolectric" -type f -name '*.part' -delete
+            find "$HOME/.m2/repository/org/robolectric" -type f -name '*.tmp' -delete
           fi
 
       - name: Summarize verification outputs without publishing artifacts
