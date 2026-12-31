@@ -81,11 +81,23 @@ jobs:
         working-directory: source
         shell: bash
         run: |
-          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8/' gradle.properties
-          echo "=== Effective Gradle memory settings ==="
-          grep -E '^(org.gradle.jvmargs|org.gradle.workers.max|kotlin.compiler.execution.strategy)=' gradle.properties
-          echo "Runner memory:"
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          sed -i 's/^kotlin.compiler.execution.strategy=.*/kotlin.compiler.execution.strategy=daemon/' gradle.properties
+          if grep -q '^kotlin.daemon.jvmargs=' gradle.properties; then
+            sed -i 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx9g -XX:MaxMetaspaceSize=1g/' gradle.properties
+          else
+            echo 'kotlin.daemon.jvmargs=-Xmx9g -XX:MaxMetaspaceSize=1g' >> gradle.properties
+          fi
+          if grep -q '^kotlin.daemon.useFallbackStrategy=' gradle.properties; then
+            sed -i 's/^kotlin.daemon.useFallbackStrategy=.*/kotlin.daemon.useFallbackStrategy=false/' gradle.properties
+          else
+            echo 'kotlin.daemon.useFallbackStrategy=false' >> gradle.properties
+          fi
+          echo "=== Effective isolated Gradle/Kotlin memory settings ==="
+          grep -E '^(org.gradle.jvmargs|org.gradle.workers.max|kotlin.compiler.execution.strategy|kotlin.daemon.jvmargs|kotlin.daemon.useFallbackStrategy)=' gradle.properties
+          echo "Runner memory and cgroup limit:"
           free -h
+          cat /sys/fs/cgroup/memory.max 2>/dev/null || true
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
@@ -138,6 +150,24 @@ jobs:
         shell: bash
         run: |
           set +e
+          rm -f /tmp/pro-memory-monitor-stop
+          (
+            while [ ! -f /tmp/pro-memory-monitor-stop ]; do
+              echo "===== MEMORY SNAPSHOT $(date -u +%FT%TZ) ====="
+              free -h
+              if [ -r /sys/fs/cgroup/memory.current ]; then
+                echo "cgroup current=$(cat /sys/fs/cgroup/memory.current) max=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || true)"
+              fi
+              ps -C java -o pid,ppid,rss,vsz,etime,args --sort=-rss | head -10
+              for pid in $(jcmd -l 2>/dev/null | awk '/GradleDaemon|KotlinCompileDaemon/ {print $1}'); do
+                echo "--- JVM heap pid=$pid ---"
+                timeout 8s "$JAVA_HOME/bin/jcmd" "$pid" GC.heap_info 2>&1 | sed -n '1,12p'
+              done
+              sleep 25
+            done
+          ) > /tmp/pro-memory-monitor.log 2>&1 &
+          MONITOR_PID=$!
+          trap 'touch /tmp/pro-memory-monitor-stop; kill "$MONITOR_PID" 2>/dev/null || true; echo "===== MEMORY MONITOR TAIL ====="; tail -160 /tmp/pro-memory-monitor.log 2>/dev/null || true' EXIT
           for attempt in 1 2 3; do
             echo "::group::Gradle verification attempt ${attempt}/3"
             ./gradlew --console=plain --stacktrace --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
