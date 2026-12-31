@@ -95,7 +95,12 @@ jobs:
 
       - name: Record Robolectric cache status
         shell: bash
-        run: echo "ROBOLECTRIC_CACHE_HIT=${{ steps.robolectric-cache.outputs.cache-hit }}" >> "$GITHUB_ENV"
+        run: |
+          if [ "${{ steps.robolectric-cache.outputs.cache-hit }}" = "true" ]; then
+            echo "ROBOLECTRIC_CACHE_HIT=true" >> "$GITHUB_ENV"
+          else
+            echo "ROBOLECTRIC_CACHE_HIT=false" >> "$GITHUB_ENV"
+          fi
 
       - name: Run unit tests, lint, and assemble debug APK
         working-directory: source
