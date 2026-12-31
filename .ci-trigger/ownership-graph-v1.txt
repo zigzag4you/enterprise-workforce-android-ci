@@ -1,2 +1,2 @@
-Private Android source SHA: b435eb54c8c91ca8200188cb28e63c48c4a0a7c8
-Purpose: warm-cache exact-head verification after CI #251 cold-run success. Confirm Robolectric cache-hit=true from allowlisted ~/.m2/repository/org/robolectric only, no broad Gradle User Home cache, no artifacts, all tests/Lint/Room schema/APK summary. Actionlint passed workflow updates #11/#12.
+Private Android source SHA: a12e8675b494c70a9f58e8397d2e7af193e7ebc8
+Purpose: exact-head verification after adding six official ICP/GDRFA card-lifecycle knowledge entries and regression tests (catalogue total 41). Confirm warm Robolectric cache-hit=true, 129+ tests, Lint, Room schema, local-only APK build, no broad Gradle cache, no public artifacts.
