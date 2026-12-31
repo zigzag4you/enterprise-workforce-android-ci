@@ -1,2 +1,2 @@
-Private Android source SHA: a48aa74ea728e21ffc2e9129c94f83a64566141f
-Purpose: exact-head verification after fixing the repository seed test for the 41-entry Compliance Knowledge Catalogue. Confirm all 130 tests, Lint, Room schema, local-only APK, warm Robolectric cache-hit=true, no broad Gradle cache, no public artifacts.
+Private Android source SHA: 5e5ad7b7734bb5a38de1cf048eab2112142e97ed
+Purpose: exact-head verification of PersonRepository affected-row guard and SQLite RAISE(IGNORE) regression test; reconcile incident register updates. Require all tests, Lint, Room schema, local-only APK, warm Robolectric cache hit, no broad Gradle cache, no public artifacts.
