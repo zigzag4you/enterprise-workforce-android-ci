@@ -17,8 +17,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: private-android-verify-${{ inputs.source_sha || github.sha }}
-  cancel-in-progress: false
+  group: private-android-verify-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
