@@ -40,7 +40,7 @@ jobs:
           UPLOAD_ACTION="upload-artifact@"
           GRADLE_ACTION_PREFIX="gradle/actions/"
           GRADLE_ACTION="setup-gradle@"
-          GRADLE_HOME_PATH="~/.gradle"
+          GRADLE_HOME_PATH="[~]/.gradle"
           if grep -Eq "uses:[[:space:]]*${ACTION_PREFIX}${UPLOAD_ACTION}|uses:[[:space:]]*${GRADLE_ACTION_PREFIX}${GRADLE_ACTION}|path:[[:space:]]*${GRADLE_HOME_PATH}" "$WORKFLOW"; then
             echo "::error::Public CI must not upload artifacts or cache the Gradle User Home."
             exit 1
