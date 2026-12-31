@@ -1,2 +1,2 @@
-Private Android source SHA: 4f72ccc039fdb2eddb311b2ad0fb43b53475978d
-Purpose: verify current PRO reference-data/forms increment plus quality incident register and risk profile; 35 bilingual knowledge references, source/category search, 44 free-zone/20 registrar catalogue, official aliases, DIFC Registrar of Companies, known-zone emirate derivation/custom-zone editing, MOHRE/ICP/GDRFA dependencies, encrypted person photo, entity document shortcuts, one Room migration 12→13, Robolectric SDK 35; run all tests, lint, Room schema export and debug APK.
+Private Android source SHA: d51868c45e18a6a46158aa70db5fb2c98475ddb3
+Purpose: exact-head verification after preserving the existing Employee Workforce EMP-Q-0001 incident, adding EMP-Q-0002..0006 with CI root causes, and extending the existing project quality profile. Code scope is unchanged from the corrected company-jurisdiction source; run all unit tests, lint, Room schema export and debug APK against this exact SHA.
