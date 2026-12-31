@@ -1,2 +1,2 @@
-Private Android source SHA: a12e8675b494c70a9f58e8397d2e7af193e7ebc8
-Purpose: exact-head verification after adding six official ICP/GDRFA card-lifecycle knowledge entries and regression tests (catalogue total 41). Confirm warm Robolectric cache-hit=true, 129+ tests, Lint, Room schema, local-only APK build, no broad Gradle cache, no public artifacts.
+Private Android source SHA: a48aa74ea728e21ffc2e9129c94f83a64566141f
+Purpose: exact-head verification after fixing the repository seed test for the 41-entry Compliance Knowledge Catalogue. Confirm all 130 tests, Lint, Room schema, local-only APK, warm Robolectric cache-hit=true, no broad Gradle cache, no public artifacts.
