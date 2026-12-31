@@ -1,2 +1,2 @@
-Private Android source SHA: 5a5a4970f762b8e279c06e9b624a1c2f9a849e28
-Purpose: exact-head, artifact-free verification of Employee Workforce PR #11 after updating EMP-Q-0007 with the second public artifact exposure (CI #238). Workflow has a fail-closed guard against actions/upload-artifact and emits only sanitized summary output.
+Private Android source SHA: f60e18352017c1edd19c7e7b154294c205c6c63c
+Purpose: final exact-head, artifact-free verification of Employee Workforce PR #11 after recording all three legacy public-CI artifact uploads and updating the human incident mirror. Workflow includes fail-closed upload-artifact guard, same-branch supersession, and sanitized summary only.
