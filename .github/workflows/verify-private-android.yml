@@ -87,23 +87,71 @@ jobs:
         working-directory: source
         run: ./gradlew --console=plain --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
 
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: employee-workforce-debug-${{ steps.validate.outputs.source_sha }}
-          path: source/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload verification reports
-        uses: actions/upload-artifact@v4
+      - name: Summarize verification outputs without publishing artifacts
         if: always()
-        with:
-          name: employee-workforce-reports-${{ steps.validate.outputs.source_sha }}
-          path: |
-            source/app/build/reports/**
-            source/app/build/test-results/**
-            source/app/schemas/**
-          if-no-files-found: ignore
-          retention-days: 14
+        working-directory: source
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          lines = ["## Private-source verification summary", ""]
+          test_files = list(Path("app/build/test-results/testDebugUnitTest").rglob("TEST-*.xml"))
+          totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+          for report in test_files:
+              try:
+                  root = ET.parse(report).getroot()
+                  suites = [root] if root.tag == "testsuite" else list(root.findall(".//testsuite"))
+                  for suite in suites:
+                      for key in totals:
+                          totals[key] += int(suite.attrib.get(key, "0"))
+              except (ET.ParseError, OSError, ValueError):
+                  lines.append(f"- Unreadable JUnit report: {report.name}")
+          if test_files:
+              lines.append(f"- JUnit: {totals['tests']} tests, {totals['failures']} failures, {totals['errors']} errors, {totals['skipped']} skipped.")
+          else:
+              lines.append("- JUnit: no XML reports were generated.")
+
+          lint = Path("app/build/reports/lint-results-debug.xml")
+          if lint.exists():
+              try:
+                  root = ET.parse(lint).getroot()
+                  issues = root.findall(".//issue")
+                  counts = {}
+                  for issue in issues:
+                      severity = issue.attrib.get("severity", "Unknown")
+                      counts[severity] = counts.get(severity, 0) + 1
+                  lines.append("- Lint: " + (", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "0 issues") + ".")
+              except (ET.ParseError, OSError):
+                  lines.append("- Lint: report exists but could not be parsed.")
+          else:
+              lines.append("- Lint: no XML report was generated.")
+
+          schema_files = list(Path("app/schemas").rglob("*.json"))
+          schema_info = []
+          for schema in schema_files:
+              try:
+                  data = json.loads(schema.read_text(encoding="utf-8"))
+                  database = data.get("database", {})
+                  schema_info.append(f"{schema.name}: version={database.get('version', 'unknown')}, entities={len(database.get('entities', []))}")
+              except (ValueError, OSError):
+                  schema_info.append(f"{schema.name}: unreadable")
+          lines.append("- Room schema: " + ("; ".join(schema_info) if schema_info else "no exported schema JSON found") + ".")
+
+          apks = list(Path("app/build/outputs/apk/debug").glob("*.apk"))
+          if apks:
+              for apk in apks:
+                  digest = hashlib.sha256(apk.read_bytes()).hexdigest()
+                  lines.append(f"- Debug APK built locally on runner (not uploaded): {apk.stat().st_size} bytes; SHA-256 {digest}.")
+          else:
+              lines.append("- Debug APK: no APK file was generated.")
+
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write(summary)
+          PY
