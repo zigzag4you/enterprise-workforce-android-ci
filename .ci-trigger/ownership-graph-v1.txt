@@ -1,2 +1,2 @@
-Private Android source SHA: 224add2a247cbf624ae6ca40a482636a15a878de
-Purpose: exact-head artifact-free verification using current Node24 GitHub Actions (checkout v7, setup-java v6, setup-gradle v6) with open-source basic Gradle cache, dependency graph/build-scan publishing disabled, private checkout credentials not persisted, fail-closed upload guard, and bounded HTTP 429 retry.
+Private Android source SHA: 1c6873e23b63e67d1ddd02bd4497fa0e99d78d8a
+Purpose: exact-head artifact-free verification after workflow YAML correction. Pinned actionlint v1.7.12 passed workflow lint run 52872405562. Verify upgraded checkout v7/setup-java v6/setup-gradle v6, open-source basic cache, fail-closed no-artifact guard, bounded HTTP 429 retry, tests, Lint, Room schema summary and local-only APK build.
