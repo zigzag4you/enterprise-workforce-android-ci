@@ -1,0 +1,33 @@
+name: Lint CI workflow definitions
+
+on:
+  push:
+    branches:
+      - main
+      - "ci-trigger/**"
+    paths:
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  actionlint:
+    name: Validate GitHub Actions workflow syntax and inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out CI workflow source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download pinned actionlint
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash | bash -s -- 1.7.12
+          ./actionlint -color
