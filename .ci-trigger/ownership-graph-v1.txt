@@ -1,2 +1,2 @@
-Private Android source SHA: 23498695998b392030362c5e29d1518af7e8d183
-Purpose: exact-head artifact-free verification after disabling broad Gradle User Home caching and allowing only ~/.m2/repository/org/robolectric dependency caching. Workflow actionlint passed on branch run #5 (52873480131) and main run #6 (52873541302). Gradle runs with --stacktrace and bounded network-only retry; no artifact upload or private build cache.
+Private Android source SHA: b435eb54c8c91ca8200188cb28e63c48c4a0a7c8
+Purpose: warm-cache exact-head verification after CI #251 cold-run success. Confirm Robolectric cache-hit=true from allowlisted ~/.m2/repository/org/robolectric only, no broad Gradle User Home cache, no artifacts, all tests/Lint/Room schema/APK summary. Actionlint passed workflow updates #11/#12.
