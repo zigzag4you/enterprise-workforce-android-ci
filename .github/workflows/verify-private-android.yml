@@ -27,10 +27,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out CI trigger metadata
-        if: github.event_name == 'push'
         uses: actions/checkout@v4
         with:
           path: ci-control
+
+      - name: Fail closed if public artifact upload is configured
+        shell: bash
+        run: |
+          WORKFLOW="ci-control/.github/workflows/verify-private-android.yml"
+          ACTION_PREFIX="actions/"
+          ACTION_NAME="upload-artifact@"
+          if grep -Eq "uses:[[:space:]]*${ACTION_PREFIX}${ACTION_NAME}" "$WORKFLOW"; then
+            echo "::error::Public CI must not upload APKs, reports, source or Room schemas."
+            exit 1
+          fi
+          echo "Artifact policy guard passed: no public artifact-upload action."
 
       - name: Resolve and validate exact source commit
         id: validate
