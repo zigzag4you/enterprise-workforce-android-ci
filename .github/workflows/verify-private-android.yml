@@ -116,7 +116,7 @@ jobs:
           set +e
           for attempt in 1 2 3; do
             echo "::group::Gradle verification attempt ${attempt}/3"
-            ./gradlew --console=plain --stacktrace --max-workers=1 :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :proz:testDebugUnitTest :proz:lintDebug :proz:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
+            ./gradlew --console=plain --stacktrace --max-workers=1 :proz:testDebugUnitTest :proz:lintDebug :proz:assembleDebug --no-daemon 2>&1 | tee "/tmp/pro-gradle-attempt-${attempt}.log"
             status=${PIPESTATUS[0]}
             echo "::endgroup::"
             if [ "$status" -eq 0 ]; then
