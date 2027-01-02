@@ -185,6 +185,13 @@ jobs:
                         severity = issue.attrib.get("severity", "Unknown")
                         counts[severity] = counts.get(severity, 0) + 1
                     lines.append(f"- {module} lint: " + (", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "0 issues") + ".")
+                  for issue in issues[:50]:
+                      location = issue.find("location")
+                      file_name = location.attrib.get("file", "") if location is not None else ""
+                      line_number = location.attrib.get("line", "") if location is not None else ""
+                      issue_id = issue.attrib.get("id", "Unknown")
+                      message = issue.attrib.get("message", "")
+                      lines.append(f"  - {issue_id}: {message} ({file_name}:{line_number})")
                 except (ET.ParseError, OSError):
                     lines.append(f"- {module} lint: report exists but could not be parsed.")
             else:
