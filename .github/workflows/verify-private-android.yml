@@ -56,7 +56,7 @@ jobs:
           SOURCE_SHA: ${{ inputs.source_sha || '' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            if [[ ! -f ".ci-trigger/source_sha" ]]; then
+            if [[ ! -f "ci-control/.ci-trigger/source_sha" ]]; then
               echo "::error::push verification requires .ci-trigger/source_sha."
               exit 1
             fi
